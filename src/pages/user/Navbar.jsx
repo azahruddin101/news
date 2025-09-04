@@ -53,6 +53,12 @@ const Navbar = () => {
   };
 
   useEffect(() => {
+    if (!isSearchOpen) {
+      setSearchQuery('');
+    }
+  }, [isSearchOpen]);
+
+  useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
     window.addEventListener('scroll', handleScroll);
     document.addEventListener('mousedown', handleClickOutside);
@@ -90,6 +96,7 @@ const Navbar = () => {
     if (trimmed) {
       navigate(`/search-news/${trimmed}`);
       setSearchQuery("");
+      setIsSearchOpen(false);
     }
   };
 
@@ -227,6 +234,7 @@ const Navbar = () => {
                 />
                 <button
                   type="submit"
+                  aria-label="Submit search"
                   className="bg-red-600 text-white px-4 py-1 rounded hover:bg-red-700"
                 >
                   <Search className="w-4 h-4" />
@@ -237,6 +245,7 @@ const Navbar = () => {
                 onClick={() => setIsSearchOpen(true)}
                 className="p-2 text-slate-600 hover:bg-slate-100 rounded-full"
                 whileHover={{ scale: 1.05 }}
+                aria-label="Open search"
               >
                 <Search className="w-5 h-5" />
               </motion.button>
